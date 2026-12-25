@@ -5126,12 +5126,45 @@ gsap/ScrollTrigger.js:
 </script>
   
 
-<!-- ===== Portfólio Dani Países Store Web ===== -->
-<section style="max-width:900px;margin:0 auto;padding:56px 5% 64px;text-align:center;font-family:'Segoe UI',system-ui,sans-serif">
-  <h2 style="font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.2;margin:0 0 14px">Quer ver sites que eu já fiz? 👀</h2>
-  <p style="opacity:.85;max-width:620px;margin:0 auto 26px;font-size:1.05rem">Pousada com reserva direta pelo WhatsApp, site profissional de saúde e mais: conheça trabalhos reais da Dani Países Store Web, no ar agora.</p>
-  <a href="portfolio.html" style="display:inline-block;text-decoration:none;font-weight:800;font-size:1.1rem;padding:16px 36px;border-radius:999px;background:linear-gradient(90deg,#f5c542,#f59e0b);color:#0b1220;box-shadow:0 12px 32px rgba(245,197,66,.35)">Ver meu portfólio →</a>
-</section>
+
+<!-- ===== Portfólio Dani Países Store Web (acima da parte de jogos) ===== -->
+<script>
+(function(){
+  function montar(){
+    if(document.getElementById('portfolio-cta')) return true;
+    var alvo=null;
+    var els=document.querySelectorAll('a,button,h1,h2,h3,div,span,p');
+    for(var i=0;i<els.length;i++){
+      if(/ver nossos jogos/i.test(els[i].textContent||'') && els[i].children.length<3){ alvo=els[i]; break; }
+    }
+    var ancora=null;
+    if(alvo){
+      ancora=alvo;
+      while(ancora.parentElement && ancora.parentElement!==document.body){
+        var r=ancora.getBoundingClientRect();
+        if(r.height>120 && r.width>document.body.clientWidth*0.6) break;
+        ancora=ancora.parentElement;
+      }
+    } else {
+      ancora=document.querySelector('footer');
+    }
+    if(!ancora || !ancora.parentElement) return false;
+    var s=document.createElement('section');
+    s.id='portfolio-cta';
+    s.style.cssText='max-width:900px;margin:0 auto;padding:56px 5% 64px;text-align:center;font-family:Segoe UI,system-ui,sans-serif;color:#ffffff;background:transparent';
+    s.innerHTML='<h2 style="font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.2;margin:0 0 14px;color:#ffffff">Quer ver sites que eu já fiz? 👀</h2>'
+      +'<p style="color:#c6d0e4;max-width:620px;margin:0 auto 26px;font-size:1.05rem;line-height:1.6">Pousada com reserva direta pelo WhatsApp, site profissional de saúde e mais: conheça trabalhos reais da Dani Países Store Web, no ar agora.</p>'
+      +'<a href="portfolio.html" style="display:inline-block;text-decoration:none;font-weight:800;font-size:1.1rem;padding:16px 36px;border-radius:999px;background:linear-gradient(90deg,#f5c542,#f59e0b);color:#0b1220;box-shadow:0 12px 32px rgba(245,197,66,.35)">Ver meu portfólio →</a>';
+    ancora.parentElement.insertBefore(s, ancora);
+    return true;
+  }
+  var tentativas=0;
+  var timer=setInterval(function(){
+    tentativas++;
+    if(montar() || tentativas>40) clearInterval(timer);
+  },500);
+})();
+</script>
 <!-- ===== fim portfólio ===== -->
 <!-- ===== Tema Natalino Dani Países Store Web (automático 23/12/2026 a 01/01/2027) ===== -->
 <style>
