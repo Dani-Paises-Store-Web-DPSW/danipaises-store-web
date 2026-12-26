@@ -38,6 +38,9 @@ h1 em{font-style:normal;color:var(--cyan)}
 .opt b{display:block;font-size:1rem;margin-bottom:3px;padding-right:26px}
 .opt span{color:var(--muted);font-size:.88rem;line-height:1.45;display:block}
 .opt .price{color:var(--yellow);font-weight:700;font-size:.92rem;margin-top:7px}
+.price-old{color:var(--muted)!important;font-size:.85rem!important;margin-top:8px}
+.price-old s{color:var(--muted)}
+.off{display:inline-block!important;background:rgba(234,179,8,.18);border:1px solid rgba(234,179,8,.55);color:#fde68a!important;border-radius:99px;padding:1px 8px;font-size:.74rem!important;font-weight:700;margin-left:6px;vertical-align:1px}
 .opt .check{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:transparent}
 .opt.sel .check{background:var(--cyan);border-color:var(--cyan);color:var(--ink);font-weight:700}
 .opt.naosei{grid-column:1/-1;border-style:dashed}
@@ -59,8 +62,10 @@ select option{color:#111}
 .rec{border:1.5px solid rgba(6,182,212,.55);background:rgba(6,182,212,.08);border-radius:14px;padding:16px;margin:0 0 12px}
 .rec b{font-size:1.05rem}
 .rec .why{color:var(--muted);font-size:.92rem;line-height:1.5;margin:5px 0 0}
-.rec .price{color:var(--yellow);font-weight:700;margin-top:8px}
+.rec .price{display:block;color:var(--yellow);font-weight:700;margin-top:3px}
 .rec .price s{color:var(--muted);font-weight:500;margin-right:8px}
+.rec .price-old{display:block;color:var(--muted);font-size:.9rem;margin-top:8px}
+.rec .off{display:inline-block;background:rgba(234,179,8,.18);border:1px solid rgba(234,179,8,.55);color:#fde68a;border-radius:99px;padding:1px 8px;font-size:.74rem;font-weight:700;margin-left:6px;vertical-align:1px}
 .domain{border:1.5px dashed rgba(234,179,8,.6);background:rgba(234,179,8,.07);border-radius:14px;padding:16px;margin:0 0 12px}
 .domain b{font-size:1.05rem}
 .domain p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:5px 0 0}
@@ -112,6 +117,21 @@ const SERVICES = {
 const SITE_TIERS = ["html","backend","react","sistema"];
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const priceOf = id => promoOn() ? SERVICES[id].promo : SERVICES[id].price;
+const offPct = id => Math.round((1 - SERVICES[id].promo / SERVICES[id].price) * 100);
+/* Preço padrão (sem desconto) em cima, riscado; embaixo, o preço da promoção. */
+function priceHtml(id){
+  const s = SERVICES[id];
+  const note = s.note ? ` <span style="color:var(--muted);font-weight:500">(${s.note})</span>` : "";
+  if (!promoOn()) return `<span class="price">${s.prefix||""}${fmt(s.price)}${note}</span>`;
+  return `<span class="price-old">Preço padrão: <s>${s.prefix||""}${fmt(s.price)}</s></span>` +
+    `<span class="price">Na promoção: ${s.prefix||""}${fmt(s.promo)}<span class="off">${offPct(id)}% OFF</span>${note}</span>`;
+}
+function priceText(id){
+  const s = SERVICES[id];
+  const note = s.note ? ` (${s.note})` : "";
+  if (!promoOn()) return `${s.prefix||""}${fmt(s.price)}${note}`;
+  return `${s.prefix||""}${fmt(s.price)} (preço padrão) → ${s.prefix||""}${fmt(s.promo)} na promoção (${offPct(id)}% OFF até 01/01/2027)${note}`;
+}
 
 const state = {step:0, mode:null, direct:[], quiz:{}, recs:[], reasons:{}, material:{}, contact:{}, files:{logo:[],fotos:[],extras:[]}};
 const app = document.getElementById("app");
@@ -121,7 +141,7 @@ const stepLabel = document.getElementById("stepLabel");
 if (promoOn()) {
   const p = document.getElementById("promo");
   p.style.display = "block";
-  p.textContent = "🎄 Promoção de Natal e Ano Novo: de 5% a 25% OFF até 01/01/2027 — os preços abaixo já estão com desconto.";
+  p.textContent = "🎄 Promoção de Natal e Ano Novo: de 5% a 25% OFF até 01/01/2027 — em cada serviço, o preço padrão (sem desconto) aparece riscado e, embaixo dele, o preço mais baixo da promoção.";
 }
 
 function slugDomain(name){return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,40);}
@@ -136,7 +156,7 @@ function renderStart(){
   const cards = Object.entries(SERVICES).map(([id,s])=>`
     <button type="button" class="opt ${state.direct.includes(id)?"sel":""}" data-id="${id}" aria-pressed="${state.direct.includes(id)}">
       <span class="check">✓</span><b>${s.name}</b><span>${s.desc}</span>
-      <span class="price">${s.prefix||""}${fmt(priceOf(id))}${s.note?` <span style="color:var(--muted);font-weight:500">(${s.note})</span>`:""}</span>
+      ${priceHtml(id)}
     </button>`).join("");
   app.innerHTML = `<section class="card">
     <h2>O que você está procurando?</h2>
@@ -286,11 +306,11 @@ function renderResult(){
   const cards = state.recs.map(id=>{const s=SERVICES[id];return `
     <div class="rec"><b>${s.name}</b>
       <p class="why">${esc(state.reasons[id]||s.desc)}</p>
-      <div class="price">${promoOn()?`<s>${fmt(s.price)}</s>`:""}${s.prefix||""}${fmt(priceOf(id))}${s.note?` <span style="color:var(--muted);font-weight:500">(${s.note})</span>`:""}</div>
+      ${priceHtml(id)}
     </div>`;}).join("");
   app.innerHTML = `<section class="card">
     <h2>${state.mode==="quiz"?"Pelo que você respondeu, você precisa de:":"Você escolheu:"}</h2>
-    <p class="hint">${state.recs.length>1?"É mais de uma coisa — e tá tudo bem, elas se completam.":"Um serviço só já resolve o que você pediu."} ${promoOn()?"Preços já com o desconto da promoção.":""}</p>
+    <p class="hint">${state.recs.length>1?"É mais de uma coisa — e tá tudo bem, elas se completam.":"Um serviço só já resolve o que você pediu."} ${promoOn()?"O preço padrão (sem desconto) aparece riscado e, embaixo, o preço da promoção — o total abaixo já usa o preço com desconto.":""}</p>
     ${cards}
     ${state.recs.some(id=>SITE_TIERS.includes(id))?`<div class="domain"><b>🌐 E o domínio .com.br?</b>
       <p>Quem tem site precisa de um <b style="color:var(--paper)">domínio</b>: é o endereço do site na internet, tipo a placa da sua loja — é o que a pessoa digita pra te achar, ex.: <span class="ex">seunegocio.com.br</span>. O <b style="color:var(--paper)">.com.br</b> mostra que sua empresa é brasileira, passa confiança e é fácil de lembrar e divulgar.</p>
@@ -407,7 +427,7 @@ function buildSummary(fields){
   L.push("Olá! Fiz o formulário no site da Dani Países Store Web. 🚀");
   L.push("");
   L.push(state.mode==="quiz"?"O que o formulário recomendou pra mim:":"O que eu escolhi:");
-  state.recs.forEach(id=>{const s=SERVICES[id];L.push(`• ${s.name} — ${s.prefix||""}${fmt(priceOf(id))}${s.note?` (${s.note})`:""}`);});
+  state.recs.forEach(id=>{const s=SERVICES[id];L.push(`• ${s.name} — ${priceText(id)}`);});
   L.push(`Total estimado: ${fmt(total())}${promoOn()?" (já com desconto da promoção até 01/01)":""}`);
   if(state.mode==="quiz"){
     const label=(key,v)=>{const it=QUIZ.find(x=>x.key===key);const o=it&&it.options.find(o=>o[0]===v);return o?o[1].replace(/^\S+\s/,""):v;};
@@ -515,7 +535,7 @@ async function buildZip(fields){
   const enc=new TextEncoder(), m=state.material;
   const slug=safeName((m.negocio||"cliente").toLowerCase());
   const summary=buildSummary(fields);
-  const recMd=["# O que foi pedido / recomendado","",...state.recs.map(id=>{const s=SERVICES[id];return `- **${s.name}** — ${s.prefix||""}${fmt(priceOf(id))}${s.note?` (${s.note})`:""}\n  - ${state.reasons[id]||s.desc}`;}),"",`**Total estimado: ${fmt(total())}**${promoOn()?" (com desconto da promoção até 01/01/2027)":""}`].join("\n");
+  const recMd=["# O que foi pedido / recomendado","",...state.recs.map(id=>{const s=SERVICES[id];return `- **${s.name}** — ${priceText(id)}\n  - ${state.reasons[id]||s.desc}`;}),"",`**Total estimado: ${fmt(total())}**${promoOn()?" (com desconto da promoção até 01/01/2027)":""}`].join("\n");
   const matMd=["# Respostas e material","",...fields.filter(f=>m[f.k]).map(f=>`- **${f.label.replace(" *","")}:** ${m[f.k]}`)].join("\n");
   const fileList=[];
   const entries=[
