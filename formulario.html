@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descubra o que seu negócio precisa | Dani Países Store Web</title>
+<meta name="description" content="Responda algumas perguntas e descubra qual serviço da Dani Países Store Web combina com o seu negócio: site, Google Meu Negócio, iFood, agendamento ou jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07151b;--ink2:#10242b;--cyan:#06b6d4;--yellow:#eab308;--paper:#f4f5f2;--muted:#9fb3ba;--line:rgba(255,255,255,.14);--card:#0d2029;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:"DM Sans",system-ui,sans-serif;min-height:100vh}
+a{color:var(--cyan)}
+.wrap{width:min(100% - 32px,820px);margin:0 auto;padding:28px 0 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.logo em{font-style:normal;color:var(--cyan)}
+.logo small{display:block;font-family:"DM Sans",sans-serif;font-weight:500;color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.back-site{color:var(--muted);font-size:.9rem;text-decoration:none;white-space:nowrap}
+.back-site:hover{color:var(--paper)}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.12;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--cyan)}
+.sub{color:var(--muted);font-size:1.02rem;line-height:1.55;margin:0 0 8px}
+.promo{display:none;background:rgba(234,179,8,.14);border:1px solid rgba(234,179,8,.45);color:#fde68a;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:14px 0 4px}
+.progress{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:22px 0 8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));border-radius:99px;transition:width .35s ease}
+.step-label{color:var(--muted);font-size:.85rem;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{font-family:"Space Grotesk",sans-serif;font-size:1.3rem;margin:0 0 6px;line-height:1.25}
+.hint{color:var(--muted);font-size:.93rem;line-height:1.5;margin:0 0 16px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.options{grid-template-columns:1fr}}
+.opt{position:relative;text-align:left;background:rgba(255,255,255,.03);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;color:var(--paper);cursor:pointer;font:inherit;width:100%}
+.opt:hover{border-color:rgba(6,182,212,.6)}
+.opt.sel{border-color:var(--cyan);background:rgba(6,182,212,.12)}
+.opt b{display:block;font-size:1rem;margin-bottom:3px;padding-right:26px}
+.opt span{color:var(--muted);font-size:.88rem;line-height:1.45;display:block}
+.opt .price{color:var(--yellow);font-weight:700;font-size:.92rem;margin-top:7px}
+.opt .check{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:transparent}
+.opt.sel .check{background:var(--cyan);border-color:var(--cyan);color:var(--ink);font-weight:700}
+.opt.naosei{grid-column:1/-1;border-style:dashed}
+label.f{display:block;margin:0 0 16px}
+label.f b{display:block;font-size:.95rem;margin-bottom:6px}
+label.f small{color:var(--muted);display:block;margin-top:5px;line-height:1.45}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:11px;color:var(--paper);padding:12px 13px;font:inherit;font-size:1rem}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+select option{color:#111}
+.nav{display:flex;gap:12px;margin-top:20px}
+.btn{flex:1;border:0;border-radius:13px;padding:15px 18px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+.btn-next{background:var(--yellow);color:var(--ink)}
+.btn-next:disabled{opacity:.45;cursor:not-allowed}
+.btn-back{flex:0 0 auto;background:transparent;border:1.5px solid var(--line);color:var(--paper)}
+.btn-whats{background:#22c55e;color:#052e12;width:100%}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--paper);width:100%}
+.err{color:#fca5a5;font-size:.92rem;margin-top:12px;display:none}
+.rec{border:1.5px solid rgba(6,182,212,.55);background:rgba(6,182,212,.08);border-radius:14px;padding:16px;margin:0 0 12px}
+.rec b{font-size:1.05rem}
+.rec .why{color:var(--muted);font-size:.92rem;line-height:1.5;margin:5px 0 0}
+.rec .price{color:var(--yellow);font-weight:700;margin-top:8px}
+.rec .price s{color:var(--muted);font-weight:500;margin-right:8px}
+.total{display:flex;justify-content:space-between;gap:14px;border-top:1px dashed var(--line);padding-top:14px;margin-top:4px;font-size:1.05rem}
+.total b{color:var(--yellow);white-space:nowrap}
+.note{color:var(--muted);font-size:.88rem;line-height:1.55}
+ul.checklist{margin:8px 0 0;padding-left:20px;color:var(--muted);line-height:1.65;font-size:.95rem}
+pre.summary{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:13px;padding:15px;font-family:inherit;font-size:.92rem;line-height:1.55;max-height:340px;overflow:auto}
+.stack{display:grid;gap:11px;margin-top:16px}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:34px;line-height:1.6}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Dani Países <em>Store Web</em><small>Sites · Sistemas · Jogos</small></div>
+    <a class="back-site" href="https://danipaises.com.br/">← Voltar ao site</a>
+  </header>
+
+  <h1>Descubra o que o seu negócio <em>realmente precisa</em></h1>
+  <p class="sub">Escolha um serviço se você já sabe o que quer. Se não souber, sem problema: responda umas perguntinhas rápidas e a gente descobre junto — pode ser mais de uma coisa. Leva uns 2 minutos.</p>
+  <div class="promo" id="promo"></div>
+
+  <div class="progress"><i id="bar"></i></div>
+  <div class="step-label" id="stepLabel"></div>
+  <main id="app"></main>
+
+  <footer>Dani Países Store Web · danipaises.com.br<br>Nada é enviado automaticamente: no final você confere o resumo e escolhe enviar pelo WhatsApp.</footer>
+</div>
+
+<script>
+"use strict";
+const WHATS = "5522992217505";
+const PROMO_END = new Date("2027-01-01T23:59:59-03:00");
+const promoOn = () => new Date() <= PROMO_END;
+
+const SERVICES = {
+  jogo:      {name:"Desenvolvimento de Jogo", desc:"Um jogo simples sob medida, pra entretenimento ou campanha do seu negócio.", price:10.99, promo:10.44, prefix:"a partir de "},
+  google:    {name:"Google Meu Negócio", desc:"Sua empresa no Google Maps, pra clientes da região te encontrarem.", price:60.99, promo:54.89},
+  ifood:     {name:"Loja no iFood", desc:"Configuramos sua loja e organizamos seu cardápio pra você começar a vender.", price:149.99, promo:127.49},
+  agendamento:{name:"Sistema de Agendamento", desc:"Página pros seus clientes reservarem horário sozinhos, sem você ficar no WhatsApp.", price:200.99, promo:170.84, note:"implantação + 3 primeiros meses; depois R$ 44,99/mês"},
+  html:      {name:"Site HTML Estático", desc:"Vitrine digital rápida e bonita: apresenta sua empresa, serviços e fotos.", price:225.99, promo:180.79, site:1},
+  backend:   {name:"Site HTML + Back-end", desc:"Site com servidor: recebe formulários, pedidos e orçamentos de verdade.", price:375.99, promo:300.79, site:2},
+  react:     {name:"Site Moderno (React / SPA)", desc:"Site que parece aplicativo: navegação fluida, catálogo dinâmico, alto padrão.", price:750.99, promo:563.24, site:3},
+  sistema:   {name:"Sistema Completo (React + Back-end)", desc:"Plataforma completa: login, painel administrativo, banco de dados, loja virtual.", price:1000.00, promo:750.00, site:4}
+};
+const SITE_TIERS = ["html","backend","react","sistema"];
+const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const priceOf = id => promoOn() ? SERVICES[id].promo : SERVICES[id].price;
+
+const state = {step:0, mode:null, direct:[], quiz:{}, recs:[], reasons:{}, material:{}, contact:{}, files:{logo:[],fotos:[],extras:[]}};
+const app = document.getElementById("app");
+const bar = document.getElementById("bar");
+const stepLabel = document.getElementById("stepLabel");
+
+if (promoOn()) {
+  const p = document.getElementById("promo");
+  p.style.display = "block";
+  p.textContent = "🎄 Promoção de Natal e Ano Novo: de 5% a 25% OFF até 01/01/2027 — os preços abaixo já estão com desconto.";
+}
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setProgress(n,total,label){bar.style.width=Math.round(n/total*100)+"%";stepLabel.textContent=label;}
+function errBox(){return '<p class="err" id="err"></p>';}
+function showErr(msg){const e=document.getElementById("err");if(e){e.textContent=msg;e.style.display="block";}}
+
+/* ---------- Passo 1: escolha direta ou não sei ---------- */
+function renderStart(){
+  state.step=0; setProgress(1,4,"Passo 1 de 4 · O que você procura?");
+  const cards = Object.entries(SERVICES).map(([id,s])=>`
+    <button type="button" class="opt ${state.direct.includes(id)?"sel":""}" data-id="${id}" aria-pressed="${state.direct.includes(id)}">
+      <span class="check">✓</span><b>${s.name}</b><span>${s.desc}</span>
+      <span class="price">${s.prefix||""}${fmt(priceOf(id))}${s.note?` <span style="color:var(--muted);font-weight:500">(${s.note})</span>`:""}</span>
+    </button>`).join("");
+  app.innerHTML = `<section class="card">
+    <h2>O que você está procurando?</h2>
+    <p class="hint">Pode escolher <b>mais de um</b>. Se não souber qual combina com você, clica em “Não sei / Outros” que eu te ajudo a descobrir.</p>
+    <div class="options">${cards}
+      <button type="button" class="opt naosei ${state.mode==="quiz"?"sel":""}" id="naosei" aria-pressed="${state.mode==="quiz"}">
+        <span class="check">✓</span><b>🤔 Não sei / Outros</b>
+        <span>Não sei o que eu preciso. Respondo umas perguntinhas e vocês me dizem o que faz sentido pro meu negócio.</span>
+      </button>
+    </div>${errBox()}
+    <div class="nav"><button class="btn btn-next" id="next">Continuar →</button></div>
+  </section>`;
+  app.querySelectorAll(".opt[data-id]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.id; state.mode="direct";
+    state.direct = state.direct.includes(id) ? state.direct.filter(x=>x!==id) : [...state.direct,id];
+    renderStart();
+  });
+  document.getElementById("naosei").onclick=()=>{state.mode="quiz";state.direct=[];renderStart();};
+  document.getElementById("next").onclick=()=>{
+    if(state.mode==="quiz") return renderQuiz(0);
+    if(!state.direct.length) return showErr("Escolhe pelo menos um serviço — ou clica em “Não sei / Outros”.");
+    state.recs = normalize(state.direct);
+    state.reasons = {}; state.recs.forEach(id=>state.reasons[id]="Você escolheu este serviço.");
+    renderResult();
+  };
+}
+
+/* Se escolher mais de um tipo de site, fica só o mais completo (ele já inclui os outros). */
+function normalize(ids){
+  const sites = ids.filter(id=>SITE_TIERS.includes(id));
+  const rest = ids.filter(id=>!SITE_TIERS.includes(id));
+  if(sites.length) rest.push(sites.sort((a,b)=>SERVICES[b].site-SERVICES[a].site)[0]);
+  const order = Object.keys(SERVICES);
+  return rest.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+}
+
+/* ---------- Passo 2: perguntinhas (algoritmo) ---------- */
+const QUIZ = [
+ {key:"tipo", q:"O que é o seu negócio?", hint:"Escolhe o que mais combina.", multi:false, options:[
+   ["comida","🍔 Comida / delivery","Restaurante, lanchonete, pizzaria, marmita, doces…"],
+   ["horario","📅 Serviço com horário marcado","Salão, barbearia, clínica, consultório, oficina…"],
+   ["loja","🛍️ Loja / comércio","Vendo produtos, com ou sem loja física."],
+   ["profissional","💼 Profissional / autônomo","Trabalho por conta própria e quero ser encontrado."],
+   ["empresa","🏢 Empresa / instituição","Empresa, igreja, escola, pousada, associação…"],
+   ["jogo","🎮 Quero um jogo","Pra diversão, divulgação ou campanha."],
+   ["outro","✨ Outro","Não se encaixa em nenhum desses."]]},
+ {key:"objetivos", q:"O que você mais quer conseguir?", hint:"Pode marcar vários.", multi:true, options:[
+   ["maps","📍 Aparecer no Google e no Maps","Clientes da região me encontrarem."],
+   ["delivery","🛵 Vender comida por delivery","Receber pedidos pelo aplicativo."],
+   ["agendar","🗓️ Clientes marcarem horário sozinhos","Sem eu precisar responder um por um."],
+   ["apresentar","🌐 Apresentar minha empresa","Um site bonito com serviços, fotos e contato."],
+   ["orcamento","📩 Receber pedidos e orçamentos pelo site","Formulário que chega organizado pra mim."],
+   ["vender","🛒 Vender produtos online","Loja virtual com produtos e pagamento."],
+   ["login","🔐 Área de login / painel","Clientes ou equipe entrando com senha."],
+   ["divulgar_jogo","🎲 Divulgar com um jogo","Atrair público com algo divertido."]]},
+ {key:"maps", q:"Sua empresa já aparece no Google Maps?", hint:"Aquela ficha com foto, endereço e avaliações quando pesquisam seu ramo.", multi:false, options:[
+   ["sim","✅ Sim, já aparece",""],
+   ["nao","❌ Não aparece",""],
+   ["naosei","🤷 Não sei",""],
+   ["sem_endereco","🏠 Não tenho endereço físico","Atendo online ou vou até o cliente."]]},
+ {key:"site", q:"E o site, precisa fazer o quê?", hint:"Pensa no que ele precisa fazer, não na tecnologia.", multi:false, options:[
+   ["mostrar","🖼️ Só mostrar informações","Quem somos, serviços, fotos e botão de WhatsApp."],
+   ["formulario","📝 Receber formulários / orçamentos","A pessoa preenche e o pedido chega pra mim."],
+   ["catalogo","✨ Catálogo que muda e visual de aplicativo","Produtos/serviços atualizando, navegação super fluida."],
+   ["completo","🚀 Login, painel ou loja completa","Sistema de verdade, com banco de dados."],
+   ["nao_preciso","🚫 Não preciso de site","Só quero resolver outra coisa."],
+   ["naosei","🤷 Não sei","Me ajuda a decidir."]]},
+ {key:"orcamento", q:"Quanto você pensa em investir?", hint:"Isso ajuda a não te recomendar algo fora da sua realidade.", multi:false, options:[
+   ["ate100","Até R$ 100",""],
+   ["100a300","De R$ 100 a R$ 300",""],
+   ["300a800","De R$ 300 a R$ 800",""],
+   ["acima800","Acima de R$ 800",""],
+   ["naosei","Ainda não sei",""]]}
+];
+
+function renderQuiz(i){
+  state.step=1; setProgress(2,4,`Passo 2 de 4 · Perguntinha ${i+1} de ${QUIZ.length}`);
+  const item = QUIZ[i];
+  const cur = state.quiz[item.key] || (item.multi?[]:null);
+  app.innerHTML = `<section class="card">
+    <h2>${item.q}</h2><p class="hint">${item.hint}</p>
+    <div class="options">${item.options.map(([v,t,d])=>{
+      const sel = item.multi ? cur.includes(v) : cur===v;
+      return `<button type="button" class="opt ${sel?"sel":""}" data-v="${v}" aria-pressed="${sel}"><span class="check">✓</span><b>${t}</b>${d?`<span>${d}</span>`:""}</button>`;
+    }).join("")}</div>${errBox()}
+    <div class="nav">
+      <button class="btn btn-back" id="back">← Voltar</button>
+      <button class="btn btn-next" id="next">${i===QUIZ.length-1?"Ver o que eu preciso →":"Continuar →"}</button>
+    </div>
+  </section>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const v=b.dataset.v;
+    if(item.multi){
+      const arr = state.quiz[item.key]||[];
+      state.quiz[item.key] = arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];
+    } else state.quiz[item.key]=v;
+    renderQuiz(i);
+  });
+  document.getElementById("back").onclick=()=> i===0?renderStart():renderQuiz(i-1);
+  document.getElementById("next").onclick=()=>{
+    const v=state.quiz[item.key];
+    if(item.multi ? !(v&&v.length) : !v) return showErr("Escolhe pelo menos uma opção pra continuar.");
+    if(i<QUIZ.length-1) return renderQuiz(i+1);
+    const r = recommend(state.quiz);
+    state.recs=r.ids; state.reasons=r.reasons;
+    renderResult();
+  };
+}
+
+/* Algoritmo de recomendação: regras a partir das respostas. */
+function recommend(q){
+  const ids=new Set(), reasons={};
+  const add=(id,why)=>{ if(!ids.has(id)){ids.add(id);reasons[id]=why;} };
+  const obj=q.objetivos||[];
+  if(q.tipo==="jogo"||obj.includes("divulgar_jogo"))
+    add("jogo","Você quer um jogo pra diversão ou divulgação — é exatamente esse serviço.");
+  if(q.tipo==="comida"||obj.includes("delivery"))
+    add("ifood","Você vende comida e quer pedidos por delivery: a loja no iFood é o caminho direto.");
+  if(q.tipo==="horario"||obj.includes("agendar"))
+    add("agendamento","Seu cliente precisa marcar horário: com o sistema de agendamento ele reserva sozinho, sem te prender no WhatsApp.");
+  if(obj.includes("maps")||q.maps==="nao"||q.maps==="naosei")
+    add("google", q.maps==="nao"
+      ? "Sua empresa ainda não aparece no Google Maps — é lá que o cliente da região procura primeiro."
+      : "Aparecer no Google e no Maps é o jeito mais rápido de cliente da região te encontrar.");
+  let site=null, siteWhy="";
+  if(q.site==="completo"||obj.includes("login")||obj.includes("vender")){
+    site="sistema"; siteWhy="Você precisa de login, painel ou loja completa — isso pede o Sistema Completo, com banco de dados.";
+  } else if(q.site==="catalogo"){
+    site="react"; siteWhy="Catálogo que muda com visual de aplicativo combina com o Site Moderno em React.";
+  } else if(q.site==="formulario"||obj.includes("orcamento")){
+    site="backend"; siteWhy="Pra receber formulários e orçamentos de verdade, o site precisa de servidor: HTML + Back-end.";
+  } else if(q.site==="mostrar"||obj.includes("apresentar")||q.site==="naosei"){
+    site="html"; siteWhy="Pra apresentar sua empresa com serviços, fotos e WhatsApp, o Site HTML Estático resolve rápido e barato.";
+  }
+  if(site) add(site,siteWhy);
+  if(!ids.size){
+    add("html","Pelo que você respondeu, começar com um site simples de apresentação é o passo mais seguro — depois a gente ajusta conversando.");
+    if(q.maps!=="sem_endereco") add("google","E aparecer no Google Maps ajuda cliente da região a te encontrar desde já.");
+  }
+  return {ids:normalize([...ids]), reasons};
+}
+
+/* ---------- Passo 3: resultado ---------- */
+function total(){return state.recs.reduce((s,id)=>s+priceOf(id),0);}
+function renderResult(){
+  state.step=2; setProgress(3,4,"Passo 3 de 4 · O que você precisa");
+  const cards = state.recs.map(id=>{const s=SERVICES[id];return `
+    <div class="rec"><b>${s.name}</b>
+      <p class="why">${esc(state.reasons[id]||s.desc)}</p>
+      <div class="price">${promoOn()?`<s>${fmt(s.price)}</s>`:""}${s.prefix||""}${fmt(priceOf(id))}${s.note?` <span style="color:var(--muted);font-weight:500">(${s.note})</span>`:""}</div>
+    </div>`;}).join("");
+  app.innerHTML = `<section class="card">
+    <h2>${state.mode==="quiz"?"Pelo que você respondeu, você precisa de:":"Você escolheu:"}</h2>
+    <p class="hint">${state.recs.length>1?"É mais de uma coisa — e tá tudo bem, elas se completam.":"Um serviço só já resolve o que você pediu."} ${promoOn()?"Preços já com o desconto da promoção.":""}</p>
+    ${cards}
+    <div class="total"><span>Total estimado</span><b>${fmt(total())}</b></div>
+    <p class="note" style="margin-top:10px">Valor de referência dos serviços escolhidos. O orçamento final a gente confirma conversando, sem compromisso.</p>
+    ${errBox()}
+    <div class="nav">
+      <button class="btn btn-back" id="back">← Voltar</button>
+      <button class="btn btn-next" id="next">Continuar: o que eu preciso enviar →</button>
+    </div>
+  </section>`;
+  document.getElementById("back").onclick=()=> state.mode==="quiz"?renderQuiz(QUIZ.length-1):renderStart();
+  document.getElementById("next").onclick=renderMaterial;
+}
+
+/* ---------- Passo 4: material que a pessoa precisa fornecer ---------- */
+function materialFields(){
+  const has=id=>state.recs.includes(id);
+  const siteTier=state.recs.find(id=>SITE_TIERS.includes(id));
+  const F=[];
+  F.push({k:"nome",label:"Seu nome *",type:"text",ph:"Como posso te chamar?"});
+  F.push({k:"negocio",label:"Nome do negócio / projeto *",type:"text",ph:"Ex.: Pizzaria do Zé"});
+  F.push({k:"whatsapp",label:"Seu WhatsApp (com DDD) *",type:"tel",ph:"(22) 99999-9999"});
+  F.push({k:"cidade",label:"Cidade / UF",type:"text",ph:"Ex.: Cabo Frio/RJ"});
+  F.push({k:"logo",label:"Você já tem logo?",type:"select",opts:["Sim, vou anexar aqui embaixo","Sim, envio depois pelo WhatsApp","Não tenho, preciso de ajuda","Não quero logo"]});
+  F.push({k:"fotos",label:"Você tem fotos do negócio/produtos?",type:"select",opts:["Sim, vou anexar aqui embaixo","Sim, envio depois pelo WhatsApp","Tenho poucas","Não tenho, preciso de ajuda"]});
+  F.push({k:"cores",label:"Cores que você gosta (ou as da sua marca)",type:"text",ph:"Ex.: azul e amarelo"});
+  F.push({k:"redes",label:"Instagram / redes sociais",type:"text",ph:"@seunegocio"});
+  if(has("google")){
+    F.push({k:"g_endereco",label:"[Google] Endereço completo do negócio",type:"text",ph:"Rua, número, bairro, cidade"});
+    F.push({k:"g_horario",label:"[Google] Horário de funcionamento",type:"text",ph:"Ex.: seg a sex 9h–18h, sáb 9h–13h"});
+    F.push({k:"g_categoria",label:"[Google] Qual é o ramo/categoria?",type:"text",ph:"Ex.: pizzaria, salão de beleza, pousada"});
+    F.push({k:"g_perfil",label:"[Google] Já existe perfil da empresa no Google?",type:"select",opts:["Não existe","Existe, mas não tenho acesso","Existe e tenho acesso","Não sei"]});
+  }
+  if(has("ifood")){
+    F.push({k:"i_cnpj",label:"[iFood] Você tem CNPJ ou MEI?",type:"select",opts:["Sim","Não ainda","Não sei"]});
+    F.push({k:"i_cardapio",label:"[iFood] Cardápio (itens e preços, até 30 produtos)",type:"textarea",ph:"Pode colar a lista aqui, ou escrever “envio depois pelo WhatsApp”."});
+    F.push({k:"i_horario",label:"[iFood] Horário da loja e área de entrega",type:"text",ph:"Ex.: todos os dias 18h–23h, entrego no Centro e bairros próximos"});
+    F.push({k:"i_conta",label:"[iFood] Já tem conta/loja no iFood?",type:"select",opts:["Não, começar do zero","Já tenho, preciso organizar","Não sei"]});
+  }
+  if(has("agendamento")){
+    F.push({k:"a_servicos",label:"[Agendamento] Serviços, duração e preço",type:"textarea",ph:"Ex.: corte 30min R$ 40; barba 20min R$ 30"});
+    F.push({k:"a_profissionais",label:"[Agendamento] Quem atende?",type:"text",ph:"Ex.: eu e mais 2 profissionais"});
+    F.push({k:"a_horarios",label:"[Agendamento] Dias e horários de atendimento",type:"text",ph:"Ex.: ter a sáb, 9h–19h"});
+  }
+  if(siteTier){
+    F.push({k:"s_sobre",label:"[Site] Conta um pouco sobre o negócio",type:"textarea",ph:"O que você faz, há quanto tempo, o que te diferencia… (pode ser do seu jeito, a gente arruma o texto)"});
+    F.push({k:"s_servicos",label:"[Site] Serviços/produtos que vão aparecer no site",type:"textarea",ph:"Lista com preços, se tiver."});
+    F.push({k:"s_paginas",label:"[Site] Páginas/seções que você imagina",type:"text",ph:"Ex.: início, sobre, serviços, fotos, contato"});
+    F.push({k:"s_exemplos",label:"[Site] Algum site de exemplo que você achou bonito?",type:"text",ph:"Cole o link, se tiver"});
+    F.push({k:"s_dominio",label:"[Site] Você já tem um domínio (endereço do site)?",type:"select",opts:["Não tenho","Já tenho","Não sei o que é isso"]});
+    if(siteTier!=="html"){
+      F.push({k:"s_funcoes",label:"[Site] O que o sistema precisa fazer?",type:"textarea",ph:"Ex.: cliente faz login e vê pedidos; eu controlo produtos num painel…"});
+      F.push({k:"s_usuarios",label:"[Site] Quem vai usar com login?",type:"text",ph:"Ex.: só eu / minha equipe / meus clientes"});
+    }
+  }
+  if(has("jogo")){
+    F.push({k:"j_ideia",label:"[Jogo] Qual é a ideia do jogo?",type:"textarea",ph:"Tema, personagem, objetivo, se é pra alguma campanha ou prêmio…"});
+  }
+  F.push({k:"prazo",label:"Tem algum prazo em mente?",type:"text",ph:"Ex.: preciso pra semana que vem"});
+  F.push({k:"obs",label:"Mais alguma coisa que eu deva saber?",type:"textarea",ph:"Escreve aqui qualquer detalhe."});
+  return F;
+}
+
+function renderMaterial(){
+  state.step=3; setProgress(4,4,"Passo 4 de 4 · Material pra começar");
+  const fields=materialFields();
+  app.innerHTML=`<section class="card">
+    <h2>O que eu preciso de você pra começar</h2>
+    <p class="hint">Preenche o que você já tiver — o resto a gente combina depois. Se tiver logo e fotos, anexa aqui embaixo: no final tudo vira um arquivo ZIP pra você baixar ou compartilhar.</p>
+    ${fields.map(f=>{
+      const v=esc(state.material[f.k]||"");
+      if(f.type==="textarea") return `<label class="f"><b>${f.label}</b><textarea data-k="${f.k}" placeholder="${esc(f.ph||"")}">${v}</textarea></label>`;
+      if(f.type==="select") return `<label class="f"><b>${f.label}</b><select data-k="${f.k}"><option value="">Escolhe…</option>${f.opts.map(o=>`<option ${state.material[f.k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
+      return `<label class="f"><b>${f.label}</b><input type="${f.type}" data-k="${f.k}" value="${v}" placeholder="${esc(f.ph||"")}"></label>`;
+    }).join("")}
+    <label class="f"><b>📎 Anexar a logo (imagem)</b><input type="file" id="up-logo" accept="image/*"><small id="list-logo"></small></label>
+    <label class="f"><b>📎 Anexar fotos do negócio/produtos (pode ser várias)</b><input type="file" id="up-fotos" accept="image/*" multiple><small id="list-fotos"></small></label>
+    <label class="f"><b>📎 Outros arquivos (cardápio, tabela de preços…)</b><input type="file" id="up-extras" accept="image/*,.pdf" multiple><small id="list-extras"></small></label>
+    <p class="note">Os arquivos não saem do seu celular agora: eles entram no ZIP que você baixa ou compartilha no final.</p>
+    ${errBox()}
+    <div class="nav">
+      <button class="btn btn-back" id="back">← Voltar</button>
+      <button class="btn btn-next" id="next">Ver resumo e enviar →</button>
+    </div>
+  </section>`;
+  const collect=()=>app.querySelectorAll("[data-k]").forEach(el=>state.material[el.dataset.k]=el.value.trim());
+  ["logo","fotos","extras"].forEach(kind=>{
+    const input=document.getElementById("up-"+kind), list=document.getElementById("list-"+kind);
+    const show=()=>{list.textContent=state.files[kind].length?("Anexado: "+state.files[kind].map(f=>f.name).join(", ")):"";};
+    show();
+    input.onchange=()=>{state.files[kind]=[...input.files];show();};
+  });
+  document.getElementById("back").onclick=()=>{collect();renderResult();};
+  document.getElementById("next").onclick=()=>{
+    collect();
+    const m=state.material;
+    if(!m.nome||!m.negocio||!m.whatsapp) return showErr("Preenche pelo menos seu nome, o nome do negócio e seu WhatsApp.");
+    if(m.whatsapp.replace(/\D/g,"").length<10) return showErr("Confere o WhatsApp: precisa ter DDD + número.");
+    renderSummary(fields);
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function buildSummary(fields){
+  const m=state.material, L=[];
+  L.push("Olá! Fiz o formulário no site da Dani Países Store Web. 🚀");
+  L.push("");
+  L.push(state.mode==="quiz"?"O que o formulário recomendou pra mim:":"O que eu escolhi:");
+  state.recs.forEach(id=>{const s=SERVICES[id];L.push(`• ${s.name} — ${s.prefix||""}${fmt(priceOf(id))}${s.note?` (${s.note})`:""}`);});
+  L.push(`Total estimado: ${fmt(total())}${promoOn()?" (já com desconto da promoção até 01/01)":""}`);
+  if(state.mode==="quiz"){
+    const label=(key,v)=>{const it=QUIZ.find(x=>x.key===key);const o=it&&it.options.find(o=>o[0]===v);return o?o[1].replace(/^\S+\s/,""):v;};
+    L.push("");
+    L.push("Minhas respostas:");
+    L.push(`• Negócio: ${label("tipo",state.quiz.tipo)}`);
+    L.push(`• Objetivos: ${(state.quiz.objetivos||[]).map(v=>label("objetivos",v)).join("; ")}`);
+    L.push(`• No Google Maps: ${label("maps",state.quiz.maps)}`);
+    L.push(`• Site precisa: ${label("site",state.quiz.site)}`);
+    L.push(`• Investimento pensado: ${label("orcamento",state.quiz.orcamento)}`);
+  }
+  L.push("");
+  L.push("Material e informações:");
+  fields.forEach(f=>{const v=m[f.k]; if(v) L.push(`• ${f.label.replace(" *","")}: ${v}`);});
+  return L.join("\n");
+}
+
+function renderSummary(fields){
+  setProgress(4,4,"Pronto! Confira e envie");
+  const summary=buildSummary(fields);
+  const pending=[];
+  if((state.material.logo||"").includes("depois")&&!state.files.logo.length) pending.push("Enviar a logo pelo WhatsApp");
+  if(((state.material.fotos||"").includes("depois")||(state.material.fotos||"").startsWith("Tenho"))&&!state.files.fotos.length) pending.push("Enviar as fotos pelo WhatsApp");
+  app.innerHTML=`<section class="card">
+    <h2>Pronto, ${esc((state.material.nome||"").split(" ")[0])}! 🎉</h2>
+    <p class="hint">Confere o resumo abaixo. Baixa o ZIP com o resumo e suas imagens, ou compartilha direto pelo menu do celular (WhatsApp). Nada sai daqui sem você confirmar.</p>
+    <pre class="summary">${esc(summary)}</pre>
+    ${pending.length?`<p class="note" style="margin-top:14px"><b style="color:var(--paper)">Não esquece de mandar junto:</b></p><ul class="checklist">${pending.map(p=>`<li>${p}</li>`).join("")}</ul>`:""}
+    <div class="stack">
+      <button class="btn btn-whats" id="shareZip">📲 Compartilhar o ZIP (WhatsApp)</button>
+      <button class="btn btn-next" id="downloadZip">⬇️ Baixar o ZIP</button>
+      <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent(summary)}">Só mandar o resumo em texto no WhatsApp</a>
+      <button class="btn btn-ghost" id="copy">Copiar o resumo</button>
+      <button class="btn btn-ghost" id="restart">Recomeçar o formulário</button>
+    </div>
+    <div class="nav"><button class="btn btn-back" id="back">← Voltar e ajustar</button></div>
+  </section>`;
+  document.getElementById("copy").onclick=async e=>{
+    try{await navigator.clipboard.writeText(summary);e.target.textContent="Resumo copiado ✓";}
+    catch(_){e.target.textContent="Não consegui copiar — seleciona o texto acima.";}
+  };
+  document.getElementById("restart").onclick=()=>{
+    state.mode=null;state.direct=[];state.quiz={};state.recs=[];state.reasons={};state.material={};state.files={logo:[],fotos:[],extras:[]};
+    renderStart();window.scrollTo({top:0,behavior:"smooth"});
+  };
+  document.getElementById("back").onclick=renderMaterial;
+  document.getElementById("downloadZip").onclick=async e=>{
+    e.target.disabled=true;e.target.textContent="Gerando o ZIP…";
+    try{const {blob,name}=await buildZip(fields);downloadBlob(blob,name);e.target.textContent="ZIP baixado ✓";}
+    catch(_){e.target.textContent="Não consegui gerar — tenta de novo.";}
+    e.target.disabled=false;
+  };
+  document.getElementById("shareZip").onclick=async e=>{
+    e.target.disabled=true;e.target.textContent="Gerando o ZIP…";
+    try{
+      const {blob,name}=await buildZip(fields);
+      const file=new File([blob],name,{type:"application/zip"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:"Formulário Dani Países Store Web",text:"Olá! Preenchi o formulário da Dani Países Store Web e o ZIP vai anexado. 🚀"});
+        e.target.textContent="Compartilhado ✓";
+      }else{
+        downloadBlob(blob,name);
+        e.target.textContent="ZIP baixado ✓ — agora anexa ele na conversa do WhatsApp";
+        window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá! Preenchi o formulário da Dani Países Store Web e baixei o ZIP com tudo. Vou anexar ele aqui. 🚀"),"_blank");
+      }
+    }catch(err){ if(err&&err.name!=="AbortError") e.target.textContent="Não consegui compartilhar — usa o botão Baixar o ZIP."; else e.target.textContent="📲 Compartilhar o ZIP (WhatsApp)"; }
+    e.target.disabled=false;
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- ZIP gerado no próprio celular (sem servidor) ---------- */
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(entries){ // entries: [{name, data:Uint8Array}] — método STORE, sem compressão
+  const enc=new TextEncoder(), chunks=[], central=[]; let offset=0;
+  const now=new Date();
+  const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
+  const dosDate=(((Math.max(now.getFullYear(),1980)-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  for(const e of entries){
+    const name=enc.encode(e.name), crc=crc32(e.data), size=e.data.length;
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true);
+    head.setUint16(8,0,true);head.setUint16(10,dosTime,true);head.setUint16(12,dosDate,true);
+    head.setUint32(14,crc,true);head.setUint32(18,size,true);head.setUint32(22,size,true);
+    head.setUint16(26,name.length,true);head.setUint16(28,0,true);
+    chunks.push(new Uint8Array(head.buffer),name,e.data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);cen.setUint16(10,0,true);cen.setUint16(12,dosTime,true);cen.setUint16(14,dosDate,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,size,true);cen.setUint32(24,size,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+size;
+  }
+  const centralSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);
+  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+function safeName(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"")||"arquivo";}
+async function buildZip(fields){
+  const enc=new TextEncoder(), m=state.material;
+  const slug=safeName((m.negocio||"cliente").toLowerCase());
+  const summary=buildSummary(fields);
+  const recMd=["# O que foi pedido / recomendado","",...state.recs.map(id=>{const s=SERVICES[id];return `- **${s.name}** — ${s.prefix||""}${fmt(priceOf(id))}${s.note?` (${s.note})`:""}\n  - ${state.reasons[id]||s.desc}`;}),"",`**Total estimado: ${fmt(total())}**${promoOn()?" (com desconto da promoção até 01/01/2027)":""}`].join("\n");
+  const matMd=["# Respostas e material","",...fields.filter(f=>m[f.k]).map(f=>`- **${f.label.replace(" *","")}:** ${m[f.k]}`)].join("\n");
+  const fileList=[];
+  const entries=[
+    {name:"01-resumo.md",data:enc.encode(summary+"\n")},
+    {name:"02-servicos-recomendados.md",data:enc.encode(recMd+"\n")},
+    {name:"03-respostas-e-material.md",data:enc.encode(matMd+"\n")}
+  ];
+  for(const kind of ["logo","fotos","extras"]){
+    let i=1;
+    for(const f of state.files[kind]){
+      const name=`imagens/${kind}-${String(i++).padStart(2,"0")}-${safeName(f.name)}`;
+      entries.push({name,data:new Uint8Array(await f.arrayBuffer())});
+      fileList.push(name);
+    }
+  }
+  entries.unshift({name:"LEIA-ME.md",data:enc.encode(`# Formulário — ${m.negocio||""}\n\nCliente: ${m.nome||""} · WhatsApp: ${m.whatsapp||""}\n\n- \`01-resumo.md\` — resumo completo (o mesmo texto do WhatsApp)\n- \`02-servicos-recomendados.md\` — serviços e valores\n- \`03-respostas-e-material.md\` — respostas do formulário\n${fileList.length?"- \`imagens/\` — arquivos enviados pelo cliente:\n"+fileList.map(n=>"  - "+n).join("\n"):"- Nenhuma imagem anexada no formulário."}\n`)});
+  return {blob:makeZip(entries),name:`formulario-${slug}.zip`};
+}
+function downloadBlob(blob,name){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+}
+
+renderStart();
+</script>
+</body>
+</html>
