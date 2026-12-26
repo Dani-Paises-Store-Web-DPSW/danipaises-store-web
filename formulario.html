@@ -70,8 +70,8 @@ select option{color:#111}
 .domain b{font-size:1.05rem}
 .domain p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:5px 0 0}
 .domain .ex{color:var(--yellow);font-weight:700}
-.total{display:flex;justify-content:space-between;gap:14px;border-top:1px dashed var(--line);padding-top:14px;margin-top:4px;font-size:1.05rem}
-.total b{color:var(--yellow);white-space:nowrap}
+.price-note{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.4);color:#fde68a;border-radius:12px;padding:11px 14px;font-size:.95rem;margin:14px 0 0;text-align:center}
+.price-note a{color:var(--yellow);font-weight:700}
 .note{color:var(--muted);font-size:.88rem;line-height:1.55}
 ul.checklist{margin:8px 0 0;padding-left:20px;color:var(--muted);line-height:1.65;font-size:.95rem}
 pre.summary{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:13px;padding:15px;font-family:inherit;font-size:.92rem;line-height:1.55;max-height:340px;overflow:auto}
@@ -104,34 +104,20 @@ const WHATS = "5522992217505";
 const PROMO_END = new Date("2027-01-01T23:59:59-03:00");
 const promoOn = () => new Date() <= PROMO_END;
 
+/* Sem preços no formulário: o preço está no site (danipaises.com.br). */
 const SERVICES = {
-  jogo:      {name:"Desenvolvimento de Jogo", desc:"Um jogo simples sob medida, pra entretenimento ou campanha do seu negócio.", price:10.99, promo:10.44, prefix:"a partir de "},
-  google:    {name:"Google Meu Negócio", desc:"Sua empresa no Google Maps, pra clientes da região te encontrarem.", price:60.99, promo:54.89},
-  ifood:     {name:"Loja no iFood", desc:"Configuramos sua loja e organizamos seu cardápio pra você começar a vender.", price:149.99, promo:127.49},
-  agendamento:{name:"Sistema de Agendamento", desc:"Página pros seus clientes reservarem horário sozinhos, sem você ficar no WhatsApp.", price:200.99, promo:170.84, note:"implantação + 3 primeiros meses; depois R$ 44,99/mês"},
-  html:      {name:"Site HTML Estático", desc:"Vitrine digital rápida e bonita: apresenta sua empresa, serviços e fotos.", price:225.99, promo:180.79, site:1},
-  backend:   {name:"Site HTML + Back-end", desc:"Site com servidor: recebe formulários, pedidos e orçamentos de verdade.", price:375.99, promo:300.79, site:2},
-  react:     {name:"Site Moderno (React / SPA)", desc:"Site que parece aplicativo: navegação fluida, catálogo dinâmico, alto padrão.", price:750.99, promo:563.24, site:3},
-  sistema:   {name:"Sistema Completo (React + Back-end)", desc:"Plataforma completa: login, painel administrativo, banco de dados, loja virtual.", price:1000.00, promo:750.00, site:4}
+  jogo:      {name:"Desenvolvimento de Jogo", desc:"Um jogo simples sob medida, pra entretenimento ou campanha do seu negócio."},
+  google:    {name:"Google Meu Negócio", desc:"Sua empresa no Google Maps, pra clientes da região te encontrarem."},
+  ifood:     {name:"Loja no iFood", desc:"Configuramos sua loja e organizamos seu cardápio pra você começar a vender."},
+  agendamento:{name:"Sistema de Agendamento", desc:"Página pros seus clientes reservarem horário sozinhos, sem você ficar no WhatsApp.", note:"implantação + 3 primeiros meses"},
+  html:      {name:"Site HTML Estático", desc:"Vitrine digital rápida e bonita: apresenta sua empresa, serviços e fotos.", site:1},
+  backend:   {name:"Site HTML + Back-end", desc:"Site com servidor: recebe formulários, pedidos e orçamentos de verdade.", site:2},
+  react:     {name:"Site Moderno (React / SPA)", desc:"Site que parece aplicativo: navegação fluida, catálogo dinâmico, alto padrão.", site:3},
+  sistema:   {name:"Sistema Completo (React + Back-end)", desc:"Plataforma completa: login, painel administrativo, banco de dados, loja virtual.", site:4}
 };
 const SITE_TIERS = ["html","backend","react","sistema"];
-const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const priceOf = id => promoOn() ? SERVICES[id].promo : SERVICES[id].price;
-const offPct = id => Math.round((1 - SERVICES[id].promo / SERVICES[id].price) * 100);
-/* Preço padrão (sem desconto) em cima, riscado; embaixo, o preço da promoção. */
-function priceHtml(id){
-  const s = SERVICES[id];
-  const note = s.note ? ` <span style="color:var(--muted);font-weight:500">(${s.note})</span>` : "";
-  if (!promoOn()) return `<span class="price">${s.prefix||""}${fmt(s.price)}${note}</span>`;
-  return `<span class="price-old">Preço padrão: <s>${s.prefix||""}${fmt(s.price)}</s></span>` +
-    `<span class="price">Na promoção: ${s.prefix||""}${fmt(s.promo)}<span class="off">${offPct(id)}% OFF</span>${note}</span>`;
-}
-function priceText(id){
-  const s = SERVICES[id];
-  const note = s.note ? ` (${s.note})` : "";
-  if (!promoOn()) return `${s.prefix||""}${fmt(s.price)}${note}`;
-  return `${s.prefix||""}${fmt(s.price)} (preço padrão) → ${s.prefix||""}${fmt(s.promo)} na promoção (${offPct(id)}% OFF até 01/01/2027)${note}`;
-}
+const PRICE_NOTE_HTML = '<p class="price-note">💰 O preço está no site: <a href="https://danipaises.com.br/" target="_blank" rel="noopener">danipaises.com.br</a></p>';
+const PRICE_NOTE_TEXT = "O preço está no site: danipaises.com.br";
 
 const state = {step:0, mode:null, direct:[], quiz:{}, recs:[], reasons:{}, material:{}, contact:{}, files:{logo:[],fotos:[],extras:[]}};
 const app = document.getElementById("app");
@@ -141,7 +127,7 @@ const stepLabel = document.getElementById("stepLabel");
 if (promoOn()) {
   const p = document.getElementById("promo");
   p.style.display = "block";
-  p.textContent = "🎄 Promoção de Natal e Ano Novo: de 5% a 25% OFF até 01/01/2027 — em cada serviço, o preço padrão (sem desconto) aparece riscado e, embaixo dele, o preço mais baixo da promoção.";
+  p.innerHTML = '🎄 Promoção de Natal e Ano Novo: de 5% a 25% OFF até 01/01/2027 — o preço está no site: <a href="https://danipaises.com.br/" target="_blank" rel="noopener" style="color:#fde68a;font-weight:700">danipaises.com.br</a>';
 }
 
 function slugDomain(name){return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,40);}
@@ -155,8 +141,7 @@ function renderStart(){
   state.step=0; setProgress(1,4,"Passo 1 de 4 · O que você procura?");
   const cards = Object.entries(SERVICES).map(([id,s])=>`
     <button type="button" class="opt ${state.direct.includes(id)?"sel":""}" data-id="${id}" aria-pressed="${state.direct.includes(id)}">
-      <span class="check">✓</span><b>${s.name}</b><span>${s.desc}</span>
-      ${priceHtml(id)}
+      <span class="check">✓</span><b>${s.name}</b><span>${s.desc}</span>${s.note?`<span style="margin-top:5px">(${s.note})</span>`:""}
     </button>`).join("");
   app.innerHTML = `<section class="card">
     <h2>O que você está procurando?</h2>
@@ -166,7 +151,8 @@ function renderStart(){
         <span class="check">✓</span><b>🤔 Não sei / Outros</b>
         <span>Não sei o que eu preciso. Respondo umas perguntinhas e vocês me dizem o que faz sentido pro meu negócio.</span>
       </button>
-    </div>${errBox()}
+    </div>
+    ${PRICE_NOTE_HTML}${errBox()}
     <div class="nav"><button class="btn btn-next" id="next">Continuar →</button></div>
   </section>`;
   app.querySelectorAll(".opt[data-id]").forEach(b=>b.onclick=()=>{
@@ -300,23 +286,21 @@ function recommend(q){
 }
 
 /* ---------- Passo 3: resultado ---------- */
-function total(){return state.recs.reduce((s,id)=>s+priceOf(id),0);}
 function renderResult(){
   state.step=2; setProgress(3,4,"Passo 3 de 4 · O que você precisa");
   const cards = state.recs.map(id=>{const s=SERVICES[id];return `
     <div class="rec"><b>${s.name}</b>
-      <p class="why">${esc(state.reasons[id]||s.desc)}</p>
-      ${priceHtml(id)}
+      <p class="why">${esc(state.reasons[id]||s.desc)}${s.note?` (${s.note})`:""}</p>
     </div>`;}).join("");
   app.innerHTML = `<section class="card">
     <h2>${state.mode==="quiz"?"Pelo que você respondeu, você precisa de:":"Você escolheu:"}</h2>
-    <p class="hint">${state.recs.length>1?"É mais de uma coisa — e tá tudo bem, elas se completam.":"Um serviço só já resolve o que você pediu."} ${promoOn()?"O preço padrão (sem desconto) aparece riscado e, embaixo, o preço da promoção — o total abaixo já usa o preço com desconto.":""}</p>
+    <p class="hint">${state.recs.length>1?"É mais de uma coisa — e tá tudo bem, elas se completam.":"Um serviço só já resolve o que você pediu."}</p>
     ${cards}
     ${state.recs.some(id=>SITE_TIERS.includes(id))?`<div class="domain"><b>🌐 E o domínio .com.br?</b>
       <p>Quem tem site precisa de um <b style="color:var(--paper)">domínio</b>: é o endereço do site na internet, tipo a placa da sua loja — é o que a pessoa digita pra te achar, ex.: <span class="ex">seunegocio.com.br</span>. O <b style="color:var(--paper)">.com.br</b> mostra que sua empresa é brasileira, passa confiança e é fácil de lembrar e divulgar.</p>
-      <p>Custa R$ 40/ano no Registro.br + R$ 10 pra eu configurar (não entrou no total acima). Na próxima tela você me diz se quer um, se já tem, ou se prefere deixar pra depois.</p></div>`:""}
-    <div class="total"><span>Total estimado</span><b>${fmt(total())}</b></div>
-    <p class="note" style="margin-top:10px">Valor de referência dos serviços escolhidos. O orçamento final a gente confirma conversando, sem compromisso.</p>
+      <p>O preço do domínio também está no site: <a href="https://danipaises.com.br/" target="_blank" rel="noopener" style="color:#fde68a;font-weight:700">danipaises.com.br</a>. Na próxima tela você me diz se quer um, se já tem, ou se prefere deixar pra depois.</p></div>`:""}
+    ${PRICE_NOTE_HTML}
+    <p class="note" style="margin-top:10px">O orçamento final a gente confirma conversando, sem compromisso.</p>
     ${errBox()}
     <div class="nav">
       <button class="btn btn-back" id="back">← Voltar</button>
@@ -427,8 +411,8 @@ function buildSummary(fields){
   L.push("Olá! Fiz o formulário no site da Dani Países Store Web. 🚀");
   L.push("");
   L.push(state.mode==="quiz"?"O que o formulário recomendou pra mim:":"O que eu escolhi:");
-  state.recs.forEach(id=>{const s=SERVICES[id];L.push(`• ${s.name} — ${priceText(id)}`);});
-  L.push(`Total estimado: ${fmt(total())}${promoOn()?" (já com desconto da promoção até 01/01)":""}`);
+  state.recs.forEach(id=>{const s=SERVICES[id];L.push(`• ${s.name}${s.note?` (${s.note})`:""}`);});
+  L.push(PRICE_NOTE_TEXT);
   if(state.mode==="quiz"){
     const label=(key,v)=>{const it=QUIZ.find(x=>x.key===key);const o=it&&it.options.find(o=>o[0]===v);return o?o[1].replace(/^\S+\s/,""):v;};
     L.push("");
@@ -449,7 +433,7 @@ function renderSummary(fields){
   setProgress(4,4,"Pronto! Confira e envie");
   const summary=buildSummary(fields);
   const pending=[];
-  if((state.material.s_dominio||"").startsWith("Quero")) pending.push("Escolher e registrar o domínio .com.br (R$ 40/ano no Registro.br + R$ 10 de configuração)");
+  if((state.material.s_dominio||"").startsWith("Quero")) pending.push("Escolher e registrar o domínio .com.br (o preço está no site: danipaises.com.br)");
   if((state.material.logo||"").includes("depois")&&!state.files.logo.length) pending.push("Enviar a logo pelo WhatsApp");
   if(((state.material.fotos||"").includes("depois")||(state.material.fotos||"").startsWith("Tenho"))&&!state.files.fotos.length) pending.push("Enviar as fotos pelo WhatsApp");
   app.innerHTML=`<section class="card">
@@ -535,7 +519,7 @@ async function buildZip(fields){
   const enc=new TextEncoder(), m=state.material;
   const slug=safeName((m.negocio||"cliente").toLowerCase());
   const summary=buildSummary(fields);
-  const recMd=["# O que foi pedido / recomendado","",...state.recs.map(id=>{const s=SERVICES[id];return `- **${s.name}** — ${priceText(id)}\n  - ${state.reasons[id]||s.desc}`;}),"",`**Total estimado: ${fmt(total())}**${promoOn()?" (com desconto da promoção até 01/01/2027)":""}`].join("\n");
+  const recMd=["# O que foi pedido / recomendado","",...state.recs.map(id=>{const s=SERVICES[id];return `- **${s.name}**${s.note?` (${s.note})`:""}\n  - ${state.reasons[id]||s.desc}`;}),"",`**${PRICE_NOTE_TEXT}**`].join("\n");
   const matMd=["# Respostas e material","",...fields.filter(f=>m[f.k]).map(f=>`- **${f.label.replace(" *","")}:** ${m[f.k]}`)].join("\n");
   const fileList=[];
   const entries=[
