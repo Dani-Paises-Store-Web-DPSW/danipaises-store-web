@@ -61,6 +61,10 @@ select option{color:#111}
 .rec .why{color:var(--muted);font-size:.92rem;line-height:1.5;margin:5px 0 0}
 .rec .price{color:var(--yellow);font-weight:700;margin-top:8px}
 .rec .price s{color:var(--muted);font-weight:500;margin-right:8px}
+.domain{border:1.5px dashed rgba(234,179,8,.6);background:rgba(234,179,8,.07);border-radius:14px;padding:16px;margin:0 0 12px}
+.domain b{font-size:1.05rem}
+.domain p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:5px 0 0}
+.domain .ex{color:var(--yellow);font-weight:700}
 .total{display:flex;justify-content:space-between;gap:14px;border-top:1px dashed var(--line);padding-top:14px;margin-top:4px;font-size:1.05rem}
 .total b{color:var(--yellow);white-space:nowrap}
 .note{color:var(--muted);font-size:.88rem;line-height:1.55}
@@ -120,6 +124,7 @@ if (promoOn()) {
   p.textContent = "🎄 Promoção de Natal e Ano Novo: de 5% a 25% OFF até 01/01/2027 — os preços abaixo já estão com desconto.";
 }
 
+function slugDomain(name){return String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,40);}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function setProgress(n,total,label){bar.style.width=Math.round(n/total*100)+"%";stepLabel.textContent=label;}
 function errBox(){return '<p class="err" id="err"></p>';}
@@ -287,6 +292,9 @@ function renderResult(){
     <h2>${state.mode==="quiz"?"Pelo que você respondeu, você precisa de:":"Você escolheu:"}</h2>
     <p class="hint">${state.recs.length>1?"É mais de uma coisa — e tá tudo bem, elas se completam.":"Um serviço só já resolve o que você pediu."} ${promoOn()?"Preços já com o desconto da promoção.":""}</p>
     ${cards}
+    ${state.recs.some(id=>SITE_TIERS.includes(id))?`<div class="domain"><b>🌐 E o domínio .com.br?</b>
+      <p>Quem tem site precisa de um <b style="color:var(--paper)">domínio</b>: é o endereço do site na internet, tipo a placa da sua loja — é o que a pessoa digita pra te achar, ex.: <span class="ex">seunegocio.com.br</span>. O <b style="color:var(--paper)">.com.br</b> mostra que sua empresa é brasileira, passa confiança e é fácil de lembrar e divulgar.</p>
+      <p>Custa R$ 40/ano no Registro.br + R$ 10 pra eu configurar (não entrou no total acima). Na próxima tela você me diz se quer um, se já tem, ou se prefere deixar pra depois.</p></div>`:""}
     <div class="total"><span>Total estimado</span><b>${fmt(total())}</b></div>
     <p class="note" style="margin-top:10px">Valor de referência dos serviços escolhidos. O orçamento final a gente confirma conversando, sem compromisso.</p>
     ${errBox()}
@@ -334,7 +342,8 @@ function materialFields(){
     F.push({k:"s_servicos",label:"[Site] Serviços/produtos que vão aparecer no site",type:"textarea",ph:"Lista com preços, se tiver."});
     F.push({k:"s_paginas",label:"[Site] Páginas/seções que você imagina",type:"text",ph:"Ex.: início, sobre, serviços, fotos, contato"});
     F.push({k:"s_exemplos",label:"[Site] Algum site de exemplo que você achou bonito?",type:"text",ph:"Cole o link, se tiver"});
-    F.push({k:"s_dominio",label:"[Site] Você já tem um domínio (endereço do site)?",type:"select",opts:["Não tenho","Já tenho","Não sei o que é isso"]});
+    F.push({k:"s_dominio",label:"[Site] Domínio .com.br (o endereço do site, ex.: seunegocio.com.br) — o que você prefere?",type:"select",opts:["Quero um domínio .com.br — me ajuda a escolher e registrar","Já tenho um domínio","Não quero domínio agora","Não sei, me explica melhor"]});
+    F.push({k:"s_dominio_nome",label:"[Site] Que nome você imagina pro endereço?",type:"text",ph:"Ex.: pizzariadoze.com.br — se não souber, deixa em branco que a gente sugere",hint:"domain"});
     if(siteTier!=="html"){
       F.push({k:"s_funcoes",label:"[Site] O que o sistema precisa fazer?",type:"textarea",ph:"Ex.: cliente faz login e vê pedidos; eu controlo produtos num painel…"});
       F.push({k:"s_usuarios",label:"[Site] Quem vai usar com login?",type:"text",ph:"Ex.: só eu / minha equipe / meus clientes"});
@@ -358,7 +367,7 @@ function renderMaterial(){
       const v=esc(state.material[f.k]||"");
       if(f.type==="textarea") return `<label class="f"><b>${f.label}</b><textarea data-k="${f.k}" placeholder="${esc(f.ph||"")}">${v}</textarea></label>`;
       if(f.type==="select") return `<label class="f"><b>${f.label}</b><select data-k="${f.k}"><option value="">Escolhe…</option>${f.opts.map(o=>`<option ${state.material[f.k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
-      return `<label class="f"><b>${f.label}</b><input type="${f.type}" data-k="${f.k}" value="${v}" placeholder="${esc(f.ph||"")}"></label>`;
+      return `<label class="f"><b>${f.label}</b><input type="${f.type}" data-k="${f.k}" value="${v}" placeholder="${esc(f.ph||"")}">${f.hint==="domain"?'<small id="domain-hint"></small>':""}</label>`;
     }).join("")}
     <label class="f"><b>📎 Anexar a logo (imagem)</b><input type="file" id="up-logo" accept="image/*"><small id="list-logo"></small></label>
     <label class="f"><b>📎 Anexar fotos do negócio/produtos (pode ser várias)</b><input type="file" id="up-fotos" accept="image/*" multiple><small id="list-fotos"></small></label>
@@ -371,6 +380,11 @@ function renderMaterial(){
     </div>
   </section>`;
   const collect=()=>app.querySelectorAll("[data-k]").forEach(el=>state.material[el.dataset.k]=el.value.trim());
+  const domHint=document.getElementById("domain-hint"), negInput=app.querySelector('[data-k="negocio"]');
+  if(domHint&&negInput){
+    const upd=()=>{const slug=slugDomain(negInput.value);domHint.textContent=slug?("💡 Sugestão a partir do nome do negócio: "+slug+".com.br (a gente confere se está livre no Registro.br)"):"";};
+    negInput.addEventListener("input",upd); upd();
+  }
   ["logo","fotos","extras"].forEach(kind=>{
     const input=document.getElementById("up-"+kind), list=document.getElementById("list-"+kind);
     const show=()=>{list.textContent=state.files[kind].length?("Anexado: "+state.files[kind].map(f=>f.name).join(", ")):"";};
@@ -415,6 +429,7 @@ function renderSummary(fields){
   setProgress(4,4,"Pronto! Confira e envie");
   const summary=buildSummary(fields);
   const pending=[];
+  if((state.material.s_dominio||"").startsWith("Quero")) pending.push("Escolher e registrar o domínio .com.br (R$ 40/ano no Registro.br + R$ 10 de configuração)");
   if((state.material.logo||"").includes("depois")&&!state.files.logo.length) pending.push("Enviar a logo pelo WhatsApp");
   if(((state.material.fotos||"").includes("depois")||(state.material.fotos||"").startsWith("Tenho"))&&!state.files.fotos.length) pending.push("Enviar as fotos pelo WhatsApp");
   app.innerHTML=`<section class="card">
