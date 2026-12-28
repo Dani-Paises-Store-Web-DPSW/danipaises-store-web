@@ -5215,6 +5215,8 @@ gsap/ScrollTrigger.js:
       }
     });
     nodes.forEach(function(n){
+      // Ignore text nodes removed when promotional <strong> prices were replaced.
+      if(!n.isConnected || !n.parentNode) return;
       if(n.parentElement && n.parentElement.closest('[data-natal-done]')) return;
       var t=n.nodeValue, html=null;
       for(var i=0;i<prices.length;i++){
