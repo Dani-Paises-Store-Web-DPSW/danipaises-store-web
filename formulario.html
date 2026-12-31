@@ -102,7 +102,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:34px;lin
 "use strict";
 const WHATS = "5522992217505";
 const PROMO_END = new Date("2027-01-01T23:59:59-03:00");
-const promoOn = () => new Date() <= PROMO_END;
+const promoOn = () => false; // promocao encerrada a pedido de Dani Paises em 31/12/2026
 
 /* Sem preços no formulário: o preço está no site (danipaises.com.br). */
 const SERVICES = {
